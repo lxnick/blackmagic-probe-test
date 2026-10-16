@@ -30,10 +30,12 @@ test-log/YYYYMMDD-<target>.md      實機測試紀錄
 backups/<target>/<id>/             寫入前的 target 備份（本機保存，不散佈）
 ```
 
-新增 target（STM32、APM、GD、Sonix…）時，依同樣結構新增 `targets/<target>/`。
+新增 target（STM32、APM、GD、Sonix…）時，依同樣結構新增 `targets/<target>/`。Cortex-M 的
+bare-metal 範本可參考 `targets/stm32f103c8/firmware/hello-printf`（只需要 Arm GNU Toolchain）。
 
 ## Target 狀態
 
 | Target | 測試韌體 | Scan | Backup | Flash + verify | 執行確認 | 紀錄 |
 |---|---|---|---|---|---|---|
 | nRF54L10 | `hello-printf` 0003 | ✅ | ⚠️ 封包錯誤需重讀 | ✅ | ✅ UART COM35（TX P1.10 / RX P1.09） | [20261016](test-log/20261016-nrf54l10.md) |
+| STM32F103C8（Blue Pill） | `hello-printf` 0001 | ✅ | ✅ 0 retries | ✅（不可用 `-ConnectUnderReset`） | ✅ UART COM35（PA9 / PA10） | [20261016](test-log/20261016-stm32f103c8.md) |
