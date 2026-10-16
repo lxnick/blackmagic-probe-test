@@ -1,0 +1,7 @@
+# Target read-back images stay local (may contain third-party firmware).
+backups/
+
+# Build outputs
+build/
+build-*/
+twister-out/
