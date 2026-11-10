@@ -5,6 +5,11 @@
 - 燒錄工具流程由 C:\Project\FirmwareFramework 提供, 有問題須回饋以修正
 - 目前先測試 nRF54L10
 
+## 與 blackmagic-probe-firmware 的關係
+
+- 本專案位於 `C:\Project\blackmagic-probe\BlackPillFlash-Test`（2026-11-10 自 `C:\Project\BlackPillFlash-Test` 移入）。
+- 探針韌體由 `..\blackmagic-probe-firmware` 建置並發布到 FirmwareFramework；本專案只使用，不修改探針韌體或燒錄工具。
+
 ## 規則
 
 - 燒錄一律使用 FirmwareFramework `tools/blackmagic-probe`；工具有問題時不在本專案
