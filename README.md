@@ -1,14 +1,14 @@
 # BlackPillFlash Tester
-- 我把 BlackPill (STM32F411CEU6) 變成 BlackMagic 燒 錄器
-- 新增支援 nRF54L10
-- 這個專案是用來測試 BlackPillFlash, 能否支援各種 SWD  燒錄 
-- 燒錄工具流程由 C:\Project\FirmwareFramework 提供, 有問題須回饋以修正
-- 目前先測試 nRF54L10
+
+- 把 Black Pill（STM32F411CEU6）做成 Black Magic Probe 燒錄器，並加入 nRF54L10 支援。
+- 本專案用來測試這個探針能否對各種 SWD target 燒錄。已測 nRF54L10、STM32F103C8，後續預計測 STM32、APM、GD、Sonix。
+- 燒錄工具流程由 `C:\Project\FirmwareFramework` 提供，有問題就回報，由 Framework 修正。
 
 ## 與 blackmagic-probe-firmware 的關係
 
 - 本專案位於 `C:\Project\blackmagic-probe\BlackPillFlash-Test`（2026-11-10 自 `C:\Project\BlackPillFlash-Test` 移入）。
-- 探針韌體由 `..\blackmagic-probe-firmware` 建置並發布到 FirmwareFramework；本專案只使用，不修改探針韌體或燒錄工具。
+- 探針韌體由 `..\blackmagic-probe-firmware`（https://github.com/lxnick/blackmagic-probe-firmware）建置並發布到 FirmwareFramework；本專案只使用，不修改探針韌體或燒錄工具。
+- 本 repository 目前只在本機，尚未設定 GitHub remote。
 
 ## 規則
 
@@ -23,7 +23,8 @@
 
 - Project ID：`blackpillflash_test`
 - 登記位置：`C:\Project\FirmwareFramework\projects\blackpillflash_test\`
-- Pinned：FirmwareFramework main `a38be08`（`blackmagic-probe` 0.3.2）
+- Pinned：FirmwareFramework main `79ea639`（`blackmagic-probe` 0.4.0），也就是最後一次實測的版本。第一次 nRF54L10 測試用的是 `a38be08`（0.3.2）
+- Framework 目前的 `blackmagic-probe` 是 0.5.1，本專案尚未用它重新驗收
 
 ## 目錄
 
@@ -39,6 +40,11 @@ backups/<target>/<id>/             寫入前的 target 備份（本機保存，�
 bare-metal 範本可參考 `targets/stm32f103c8/firmware/hello-printf`（只需要 Arm GNU Toolchain）。
 
 ## Target 狀態
+
+> [!NOTE]
+> 下表是 2026-10-16 的結果，當時探針韌體是 `v2.0.0-dirty`（`blackpill-f411ce-nrf54l10-experimental`）。
+> 2026-12-11 探針 `339236813132` 已改燒 v2.1.0 + `nrf54l-v2.1.0.patch`，修正了 USB 傳輸問題，也就是 nRF54L10 backup 封包錯誤的根因。
+> 兩個 target 都還沒用新韌體重測。
 
 | Target | 測試韌體 | Scan | Backup | Flash + verify | 執行確認 | 紀錄 |
 |---|---|---|---|---|---|---|
