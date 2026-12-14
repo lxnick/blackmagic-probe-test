@@ -6,9 +6,9 @@
 
 ## 與 blackmagic-probe-firmware 的關係
 
-- 本專案位於 `C:\Project\blackmagic-probe\BlackPillFlash-Test`（2026-11-10 自 `C:\Project\BlackPillFlash-Test` 移入）。
+- 本專案位於 `C:\Project\blackmagic-probe\blackmagic-probe-test`（2026-11-10 自 `C:\Project\BlackPillFlash-Test` 移入，2026-12-14 改名）。
 - 探針韌體由 `..\blackmagic-probe-firmware`（https://github.com/lxnick/blackmagic-probe-firmware）建置並發布到 FirmwareFramework；本專案只使用，不修改探針韌體或燒錄工具。
-- 本 repository 目前只在本機，尚未設定 GitHub remote。
+- Repository：https://github.com/lxnick/blackmagic-probe-test
 
 ## 規則
 
